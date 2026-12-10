@@ -41,7 +41,7 @@ function autoWorship0Action() {
         return;
     }
 
-    if (T.swaps > 0) swapIn(FrozenCookies.autoWorship0, 0);
+    swapIn(FrozenCookies.autoWorship0, 0);
 }
 
 function autoWorship1Action() {
@@ -65,7 +65,7 @@ function autoWorship1Action() {
         return;
     }
 
-    if (T.swaps > 0) swapIn(FrozenCookies.autoWorship1, 1);
+    swapIn(FrozenCookies.autoWorship1, 1);
 }
 
 function autoWorship2Action() {
@@ -97,7 +97,7 @@ function autoWorship2Action() {
         return;
     }
 
-    if (T.swaps > 0) swapIn(FrozenCookies.autoWorship2, 2);
+    swapIn(FrozenCookies.autoWorship2, 2);
 }
 
 function autoCycliusAction() {
@@ -299,7 +299,7 @@ function autoCycliusAction() {
             swapIfNeeded(FrozenCookies.autoWorship0, 1, "RUBY");
             swapIfNeeded(FrozenCookies.autoWorship1, 2, "JADE");
         } else if (currentTime >= times.CycNone2) {
-            // // 22:30 UTC to 1:12 UTC, no Cyclius
+            // 22:30 UTC to 1:12 UTC, no Cyclius
             swapIfNeeded(FrozenCookies.autoWorship0, 0, "DIAMOND");
             swapIfNeeded(FrozenCookies.autoWorship1, 1, "RUBY");
             swapIfNeeded(FrozenCookies.autoWorship2, 2, "JADE");
@@ -414,7 +414,7 @@ function autoCycliusAction() {
                 swapIfNeeded(FrozenCookies.autoWorship0, 0, "DIAMOND");
                 swapIfNeeded(FrozenCookies.autoWorship1, 2, "JADE");
             } else if (currentTime >= times.CycNone2) {
-                // // 22:30 UTC to 1:12 UTC, no Cyclius
+                // 22:30 UTC to 1:12 UTC, no Cyclius
                 swapIfNeeded(FrozenCookies.autoWorship0, 0, "DIAMOND");
                 swapIfNeeded(FrozenCookies.autoWorship1, 1, "RUBY");
                 swapIfNeeded(FrozenCookies.autoWorship2, 2, "JADE");
@@ -440,7 +440,6 @@ function rigiSell() {
         });
         cheapest.sell(Game.BuildingsOwned % 10);
     }
-    return;
 }
 
 function autoRigidel() {
@@ -556,7 +555,6 @@ function autoDragonsCurve() {
         FrozenCookies.autoDragonToggle = 1;
         autoDragonsCurve.autodragonyes = 0;
     }
-    return;
 }
 
 function autoDragonAction() {

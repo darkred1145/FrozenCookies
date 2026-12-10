@@ -592,10 +592,6 @@ document.addEventListener("keydown", function (event) {
     }
 });
 
-function writeFCButton(setting) {
-    var current = FrozenCookies[setting];
-}
-
 function userInputPrompt(title, description, existingValue, callback) {
     Game.Prompt(
         `<h3>${title}</h3><div class="block" style="text-align:center;">${description}</div><div class="block"><input type="text" style="text-align:center;width:100%;" id="fcGenericInput" value="${existingValue}"/></div>`,
@@ -798,12 +794,7 @@ function autoEasterAction() {
         return;
     }
 
-    if (
-        Game.hasBuff("Cookie storm") &&
-        Game.season != "easter" &&
-        !haveAll("easter") &&
-        Game.UpgradesById[181].unlocked
-    ) {
+    if (Game.hasBuff("Cookie storm") && Game.UpgradesById[181].unlocked) {
         Game.UpgradesById[209].buy();
     }
 }
@@ -820,12 +811,7 @@ function autoHalloweenAction() {
     }
 
     var living = liveWrinklers();
-    if (
-        living.length > 0 &&
-        Game.season != "easter" &&
-        Game.season != "halloween" &&
-        !haveAll("halloween")
-    ) {
+    if (living.length > 0) {
         Game.UpgradesById[183].buy();
         logEvent(
             "autoHalloween",
@@ -1242,8 +1228,6 @@ function cookieValue(bankAmount, wrathValue, wrinklerCount) {
         13 *
         777 *
         0.5;
-    // Blah
-    value += 0;
     return value;
 }
 
@@ -1336,7 +1320,6 @@ function cookieStats(bankAmount, wrathValue, wrinklerCount) {
         13 *
         777 *
         0.5;
-    // Blah
     result.blah = 0;
     return result;
 }
@@ -2629,8 +2612,8 @@ function cumulativeBuildingCost(basePrice, startingNumber, endingNumber) {
 
 function cumulativeSantaCost(amount) {
     var total = 0;
-    if (!amount) {
-    } else if (Game.santaLevel + amount < Game.santaLevels.length) {
+    if (!amount) return total;
+    if (Game.santaLevel + amount < Game.santaLevels.length) {
         for (var i = Game.santaLevel + 1; i <= Game.santaLevel + amount; i++) {
             total += Math.pow(i, i);
         }

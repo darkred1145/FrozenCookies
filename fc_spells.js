@@ -38,19 +38,9 @@
 
 var nextSpell = function (i) {
     if (Game.ObjectsById[7].minigameLoaded) {
-        var season = Game.season;
-        var obj = obj || {};
         var M = Game.ObjectsById[7].minigame;
         var spell = M.spellsById[1];
         var failChance = M.getFailChance(spell);
-        if (typeof obj.failChanceSet !== "undefined")
-            failChance = obj.failChanceSet;
-        if (typeof obj.failChanceAdd !== "undefined")
-            failChance += obj.failChanceAdd;
-        if (typeof obj.failChanceMult !== "undefined")
-            failChance *= obj.failChanceMult;
-        if (typeof obj.failChanceMax !== "undefined")
-            failChance = Math.max(failChance, obj.failChanceMax);
         Math.seedrandom(Game.seed + "/" + (M.spellsCastTotal + i));
         var choices = [];
         if (!spell.fail || Math.random() < 1 - failChance) {
@@ -712,7 +702,33 @@ function rebuyWizardTowers(count) {
     return n;
 }
 
-function autoFTHOFComboAction() {    if (!M) return;
+// Calculated with https://lookas123.github.io/CCGrimoireCalculator/
+var fthofCosts = [
+    null,
+    { magic: 81, towers: 21 },
+    { magic: 81, towers: 14 },
+    { magic: 81, towers: 8 },
+    { magic: 81, towers: 3 },
+    { magic: 83, towers: 1 },
+    { magic: 88, towers: 1 },
+    { magic: 91, towers: 1 },
+    { magic: 93, towers: 1 },
+    { magic: 96, towers: 1 },
+    { magic: 98, towers: 1 },
+];
+
+function castFirstFTHOF(SugarLevel) {
+    var cost = fthofCosts[SugarLevel];
+    if (!cost || M.magic < cost.magic) return;
+    autoFTHOFComboAction.count =
+        Game.Objects["Wizard tower"].amount - cost.towers;
+    M.castSpell(M.spellsById[1]);
+    logEvent("autoFTHOFCombo", "Cast first Force the Hand of Fate");
+    autoFTHOFComboAction.state = 3;
+}
+
+function autoFTHOFComboAction() {
+    if (!M) return;
     if (FrozenCookies.autoFTHOFCombo == 0) return;
 
     // Prereqs check
@@ -834,131 +850,7 @@ function autoFTHOFComboAction() {    if (!M) return;
                 BuildingSpecialBuff() == 1 &&
                 BuildingBuffTime() >= Math.ceil(13 * BuffTimeFactor())
             ) {
-                switch (SugarLevel) {
-                    case 0:
-                        return;
-                    // Calculated with https://lookas123.github.io/CCGrimoireCalculator/
-                    case 1:
-                        if (M.magic >= 81) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 21;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 2:
-                        if (M.magic >= 81) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 14;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 3:
-                        if (M.magic >= 81) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 8;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 4:
-                        if (M.magic >= 81) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 3;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 5:
-                        if (M.magic >= 83) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 6:
-                        if (M.magic >= 88) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 7:
-                        if (M.magic >= 91) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 8:
-                        if (M.magic >= 93) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 9:
-                        if (M.magic >= 96) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 10:
-                        if (M.magic >= 98) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                }
+                castFirstFTHOF(SugarLevel);
             }
             return;
         case 2:
@@ -995,131 +887,7 @@ function autoFTHOFComboAction() {    if (!M) return;
                     Game.hasBuff("Dragonflight").time / 30 >=
                         Math.ceil(6 * BuffTimeFactor()) - 1)
             ) {
-                switch (SugarLevel) {
-                    case 0:
-                        return;
-                    // Calculated with https://lookas123.github.io/CCGrimoireCalculator/
-                    case 1:
-                        if (M.magic >= 81) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 21;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 2:
-                        if (M.magic >= 81) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 14;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 3:
-                        if (M.magic >= 81) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 8;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 4:
-                        if (M.magic >= 81) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 3;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 5:
-                        if (M.magic >= 83) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 6:
-                        if (M.magic >= 88) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 7:
-                        if (M.magic >= 91) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 8:
-                        if (M.magic >= 93) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 9:
-                        if (M.magic >= 96) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                    case 10:
-                        if (M.magic >= 98) {
-                            autoFTHOFComboAction.count =
-                                Game.Objects["Wizard tower"].amount - 1;
-                            M.castSpell(M.spellsById[1]);
-                            logEvent(
-                                "autoFTHOFCombo",
-                                "Cast first Force the Hand of Fate"
-                            );
-                            autoFTHOFComboAction.state = 3;
-                        }
-                        return;
-                }
+                castFirstFTHOF(SugarLevel);
             }
             return;
         case 3:
@@ -1551,10 +1319,6 @@ function auto100ConsistencyComboAction() {
         case 14: // Swap Mokalsium to ruby slot
             if (!Game.hasGod("mother") && T.swaps >= 1) {
                 swapIn(8, 1);
-            }
-            // Fallback: if swap not possible, still advance
-            if (T.swaps == 0 || Game.hasGod("mother")) {
-                // No swap performed, but continue
             }
             auto100ConsistencyComboAction.state = 15;
             return;

@@ -14,9 +14,8 @@ if (Game.version > lastCompatibleVersion) {
 }
 
 var scriptElement =
-    document.getElementById("frozenCookieScript") !== null
-        ? document.getElementById("frozenCookieScript")
-        : document.getElementById("modscript_frozen_cookies");
+    document.getElementById("frozenCookieScript") ||
+    document.getElementById("modscript_frozen_cookies");
 var baseUrl;
 if (scriptElement !== null && scriptElement.getAttribute("src")) {
     baseUrl = scriptElement
